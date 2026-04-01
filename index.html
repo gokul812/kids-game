@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Kids Quiz Adventure 🎮</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Floating background shapes -->
+  <div class="floating-shapes" aria-hidden="true"></div>
+
+  <!-- Confetti container -->
+  <div class="confetti-container" id="confetti-container" aria-hidden="true"></div>
+
+  <!-- Sound toggle -->
+  <button class="sound-indicator" id="sound-btn" aria-label="Toggle sound">🔊 Sound On</button>
+
+  <!-- Mascot -->
+  <div class="mascot" id="mascot" role="img" aria-label="Fox mascot" title="Click me!">🦊</div>
+
+  <!-- ========== HOME SCREEN ========== -->
+  <div class="screen" id="home-screen">
+
+    <div class="home-header">
+      <div class="game-logo">🎮</div>
+      <h1 class="game-title">Kids Quiz<br>Adventure!</h1>
+      <p class="game-subtitle">Learn, Play & Have Fun! 🌈</p>
+      <div class="stars-decoration">⭐ ✨ 🌟 ✨ ⭐</div>
+    </div>
+
+    <!-- Score Banner -->
+    <div class="score-banner">
+      <div class="score-card">
+        <div class="score-num" id="home-total-score">0</div>
+        <div class="score-label">Total Stars</div>
+      </div>
+      <div class="score-card">
+        <div class="score-num" id="home-categories-done">0</div>
+        <div class="score-label">Categories Done</div>
+      </div>
+      <div class="score-card">
+        <div class="score-num" id="home-total-questions">0</div>
+        <div class="score-label">Total Questions</div>
+      </div>
+    </div>
+
+    <!-- Category Grid -->
+    <p class="section-title">Choose a Category!</p>
+    <div class="categories-grid" id="categories-grid"></div>
+
+  </div>
+
+  <!-- ========== QUIZ SCREEN ========== -->
+  <div class="screen" id="quiz-screen">
+
+    <!-- Header -->
+    <div class="quiz-header">
+      <button class="btn-back" id="btn-back" aria-label="Go back">←</button>
+      <div class="quiz-header-info">
+        <div class="quiz-category-name" id="quiz-category-name"></div>
+        <div class="quiz-progress-text" id="quiz-progress-text">Question 1 of 8</div>
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" id="progress-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="score-display" id="quiz-score-display">⭐ 0</div>
+    </div>
+
+    <!-- Question Area -->
+    <div class="question-container">
+
+      <!-- Image -->
+      <div class="question-image-box" id="question-image" aria-hidden="true">🐶</div>
+
+      <!-- Question -->
+      <p class="question-text" id="question-text">Loading question...</p>
+
+      <!-- Options -->
+      <div class="options-grid" id="options-grid" role="group" aria-label="Answer options"></div>
+
+      <!-- Feedback -->
+      <div class="feedback-box" id="feedback-box" role="alert" aria-live="polite">
+        <div>
+          <span class="feedback-icon" id="feedback-icon">🎉</span>
+          <span class="feedback-text" id="feedback-title">Amazing! You got it!</span>
+        </div>
+        <p class="feedback-fact" id="feedback-fact"></p>
+      </div>
+
+      <!-- Next Button -->
+      <button class="btn-next" id="btn-next" aria-label="Next question">
+        Next Question →
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ========== RESULT SCREEN ========== -->
+  <div class="screen" id="result-screen">
+
+    <div class="result-container">
+
+      <span class="result-trophy" id="result-trophy" role="img">🏆</span>
+      <h2 class="result-title" id="result-title">Amazing Job!</h2>
+      <p class="result-subtitle" id="result-subtitle">Quiz Complete!</p>
+
+      <div class="result-score-card">
+        <div class="result-score-big" id="result-score-big">80</div>
+        <div class="result-score-label">Total Points Earned</div>
+
+        <div class="result-stars">
+          <span class="star" aria-hidden="true">⭐</span>
+          <span class="star" aria-hidden="true">⭐</span>
+          <span class="star" aria-hidden="true">⭐</span>
+        </div>
+
+        <div class="result-stats">
+          <div class="result-stat">
+            <div class="stat-num" id="result-correct" style="color:#00B894">0</div>
+            <div class="stat-label">✅ Correct</div>
+          </div>
+          <div class="result-stat">
+            <div class="stat-num" id="result-wrong" style="color:#FF4757">0</div>
+            <div class="stat-label">❌ Wrong</div>
+          </div>
+          <div class="result-stat">
+            <div class="stat-num" id="result-pct" style="color:#667eea">0%</div>
+            <div class="stat-label">🎯 Score</div>
+          </div>
+        </div>
+
+        <div class="result-message" id="result-message">Well done!</div>
+      </div>
+
+      <div class="result-buttons">
+        <button class="btn-primary" id="btn-play-again">🔄 Play Again</button>
+        <button class="btn-secondary" id="btn-home">🏠 Home</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="data/animals.js"></script>
+  <script src="data/cars.js"></script>
+  <script src="data/superheroes.js"></script>
+  <script src="data/colors.js"></script>
+  <script src="data/fruits.js"></script>
+  <script src="data/vehicles.js"></script>
+  <script src="data/food.js"></script>
+  <script src="data/nature.js"></script>
+  <script src="data/space.js"></script>
+  <script src="data/numbers.js"></script>
+  <script src="data/music.js"></script>
+  <script src="data/sports.js"></script>
+  <script src="data/quiz-data.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
